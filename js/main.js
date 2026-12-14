@@ -267,10 +267,21 @@
   document.querySelectorAll("[data-showdown]").forEach((a) => { a.href = SITE.showdownUrl; a.target = "_blank"; a.rel = "noopener"; });
   $("#years").innerHTML = SITE.previousYears.map((y) => `<a href="${esc(y.href)}">${esc(y.label)}</a>`).join(" · ");
 
-  $("#dots").innerHTML = Array.from({ length: 16 }, (_, i) => {
-    const g = G[(i * 5) % 17], s = 14 + ((i * 37) % 46);
-    return `<i style="left:${(i * 61) % 100}%;top:${(i * 43) % 90}%;width:${s}px;height:${s}px;background:${g.color};--x:${((i % 5) - 2) * 18}px;--y:${((i % 3) - 1) * 26}px;--d:${6 + (i % 4) * 1.5}s"></i>`;
-  }).join("");
+  /* SDG Showdown board: the 17 goals and a question tile. After the tiles flip in, one turns every so often */
+  const board = $("#sdBoard");
+  board.innerHTML = G.map((g, i) => `<b style="--c:${soften(g.color)};--i:${(i % 6) + Math.floor(i / 6)}">${i + 1}</b>`).join("") + `<b class="sd-q" style="--i:7">?</b>`;
+  if (!reduce && "IntersectionObserver" in window) {
+    const tiles = [...board.children].slice(0, 17);
+    let seen = false, last = -1;
+    new IntersectionObserver((es) => { seen = es[0].isIntersecting; }).observe(board);
+    new MutationObserver((_, o) => { if (board.classList.contains("in")) { o.disconnect(); setTimeout(() => board.classList.add("done"), 1900); } }).observe(board, { attributes: true, attributeFilter: ["class"] });
+    setInterval(() => {
+      if (!seen || document.hidden || !board.classList.contains("done")) return;
+      let k; do k = Math.floor(Math.random() * tiles.length); while (k === last || tiles[k].matches(":hover"));
+      last = k;
+      tiles[k].animate([{ transform: "none" }, { transform: "rotateY(180deg) scale(1.08)", offset: 0.5 }, { transform: "rotateY(360deg)" }], { duration: 1100, easing: "cubic-bezier(.45,0,.2,1)" });
+    }, 2200);
+  }
 
   /* headline writes itself in word by word; the italic words keep their shimmer */
   if (!reduce) {
