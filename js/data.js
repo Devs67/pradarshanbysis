@@ -5,6 +5,7 @@
 
 window.SITE = {
   year: "2026–27",
+  yearPage: "2026-27.html",
   school: "Sreenidhi International School",
   city: "Hyderabad",
   showdownUrl: "https://claude.ai/artifact/5kYBKkVNeuCjUuJivc6b8h",

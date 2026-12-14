@@ -1,4 +1,4 @@
-/* Year pages: hero, focus goals, idea-to-impact path, sticky story, films, gallery + lightbox, CSP orbit.
+/* Year pages: hero, this year's projects, focus goals, idea-to-impact path, sticky story, films, gallery + lightbox, CSP orbit.
    Content lives in the page's HTML; this file only adds behaviour, so the same script serves every year. */
 {
   const SITE = window.SITE, G = window.SDGS;
@@ -7,6 +7,10 @@
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const EASE = "cubic-bezier(.22,1,.36,1)";
   const YEAR = document.body.dataset.year, DIR = "images/" + YEAR.replace("–", "-") + "/";
+  /* photo paths: numbered JPEGs by default; a page can name its own pattern with data-thumb / data-full, where {n} is the photo */
+  const B = document.body.dataset;
+  const thumb = (n) => (B.thumb ? B.thumb.replace("{n}", n) : DIR + "thumbs/" + n + ".jpg");
+  const full = (n) => (B.full ? B.full.replace("{n}", n) : DIR + n + ".jpg");
   document.documentElement.classList.add("js");
   let lenis = null;
 
@@ -26,8 +30,11 @@
     return "#" + [R, Gr, B].map((v) => Math.round((v + m) * 255).toString(16).padStart(2, "0")).join("");
   };
 
+  /* this year's project cards (2026–27), from work.js; built first so the reveal below picks them up */
+  if ($("#wkGrid") && window.PR_WORK) window.PR_WORK.projects();
+
   /* ---------------- hero ---------------- */
-  const years = [...SITE.previousYears, { label: SITE.year, href: "index.html" }];
+  const years = [...SITE.previousYears, { label: SITE.year, href: SITE.yearPage || "index.html" }];
   $("#yearTabs").innerHTML = years.map((y) =>
     `<a href="${esc(y.href)}"${y.label === YEAR ? ' aria-current="page"' : ""}>${esc(y.label)}</a>`).join("");
   $("#years").innerHTML = SITE.previousYears.map((y) => `<a href="${esc(y.href)}">${esc(y.label)}</a>`).join(" · ");
@@ -116,7 +123,7 @@
   const chapters = $$(".ch"), framePics = $("#framePics");
   framePics.innerHTML = chapters.map((c, i) => {
     const n = c.dataset.pic;
-    return `<img src="${DIR}thumbs/${n}.jpg" srcset="${DIR}thumbs/${n}.jpg 720w, ${DIR}${n}.jpg 1600w" sizes="(max-width:900px) 1px, 50vw" alt=""${i ? ' loading="lazy"' : ""}>`;
+    return `<img src="${thumb(n)}" srcset="${thumb(n)} 720w, ${full(n)} 1600w" sizes="(max-width:900px) 1px, 50vw" alt=""${i ? ' loading="lazy"' : ""}>`;
   }).join("");
   const pics = [...framePics.children];
   $("#fAll").textContent = String(chapters.length).padStart(2, "0");
@@ -156,12 +163,13 @@
   });
 
   /* ---------------- gallery ---------------- */
-  const grid = $("#grid"), cats = { expo: "Exhibition", stage: "On stage", field: "In the field" };
-  const photos = Object.keys(cats).flatMap((k) => grid.dataset[k].split(" ").map((n) => ({ n, k })))
-    .sort((a, b) => a.n.localeCompare(b.n));
-  const BIG = ["02", "07", "17", "29", "22"], TALL = ["30"];
-  grid.innerHTML = photos.map((p) => `<button class="tile${BIG.includes(p.n) ? " big" : ""}${TALL.includes(p.n) ? " tall" : ""}" data-n="${p.n}" data-k="${p.k}" aria-label="Open photo ${+p.n} (${cats[p.k]})">
-    <img src="${DIR}thumbs/${p.n}.jpg" alt="" loading="lazy" decoding="async"></button>`).join("");
+  /* the filter buttons name the groups; the grid lists each group's photos (data-<group>) and the larger tiles (data-big, data-tall) */
+  const grid = $("#grid"), cats = Object.fromEntries($$("#filters button").filter((b) => b.dataset.f !== "all").map((b) => [b.dataset.f, b.textContent.trim()]));
+  const photos = Object.keys(cats).flatMap((k) => grid.dataset[k].trim().split(/\s+/).map((n) => ({ n, k })));
+  if (photos.every((p) => /^\d+$/.test(p.n))) photos.sort((a, b) => a.n.localeCompare(b.n));
+  const list = (v) => (v || "").trim().split(/\s+/), BIG = list(grid.dataset.big), TALL = list(grid.dataset.tall);
+  grid.innerHTML = photos.map((p, i) => `<button class="tile${BIG.includes(p.n) ? " big" : ""}${TALL.includes(p.n) ? " tall" : ""}" data-n="${p.n}" data-k="${p.k}" aria-label="Open photo ${/^\d+$/.test(p.n) ? +p.n : i + 1} (${cats[p.k]})">
+    <img src="${thumb(p.n)}" alt="" loading="lazy" decoding="async"></button>`).join("");
   const tiles = [...grid.children];
   if (!reduce) {
     const tIO = new IntersectionObserver((es) => es.forEach((e) => {
@@ -201,8 +209,8 @@
     const th = t.querySelector("img"), r = fit(th.naturalWidth || 1600, th.naturalHeight || 1038);
     Object.assign(lbImg.style, { width: r.fw + "px", height: r.fh + "px", left: r.x + "px", top: r.y + "px" });
     lbImg.src = th.currentSrc || th.src;
-    const full = new Image(); full.src = DIR + t.dataset.n + ".jpg";
-    full.onload = () => { if (shown()[li] === t) lbImg.src = full.src; };
+    const big = new Image(); big.src = full(t.dataset.n);
+    big.onload = () => { if (shown()[li] === t) lbImg.src = big.src; };
     lbImg.alt = `Pradarshan ${YEAR}, ${cats[t.dataset.k]}`;
     $("#lbCount").textContent = `${li + 1} / ${shown().length} · ${cats[t.dataset.k]}`;
     return r;
@@ -253,15 +261,17 @@
   /* ---------------- CSP orbit: six disciplines join one team ---------------- */
   const orbit = $("#orbit");
   if (orbit) {
-    const subs = ["Biology", "Physics", "Chemistry", "ESS", "Design", "Computer Science"];
+    /* the nodes and the hub's two lines come from data-nodes and data-hub ("big|small") */
+    const subs = (orbit.dataset.nodes || "Biology,Physics,Chemistry,ESS,Design,Computer Science").split(","), step = (2 * Math.PI) / subs.length;
+    const [hubBig, hubSmall] = (orbit.dataset.hub || "8–10|learners, one team").split("|");
     const at = (a, r) => [200 + r * Math.cos(a), 200 + r * Math.sin(a)];
     orbit.innerHTML = `<circle class="ln" cx="200" cy="200" r="150" style="--len:943"/>` +
-      subs.map((s, i) => { const [x, y] = at(-Math.PI / 2 + i * Math.PI / 3, 150);
+      subs.map((s, i) => { const [x, y] = at(-Math.PI / 2 + i * step, 150);
         return `<line class="ln" x1="200" y1="200" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" style="--len:150;transition-delay:${200 + i * 90}ms"/>`; }).join("") +
       `<g class="nd" style="transition-delay:100ms"><circle class="hub" cx="200" cy="200" r="64"/>
-        <text x="200" y="190" font-weight="800" font-size="22">8–10</text>
-        <text x="200" y="214" font-weight="600" font-size="13">learners, one team</text></g>` +
-      subs.map((s, i) => { const [x, y] = at(-Math.PI / 2 + i * Math.PI / 3, 150), two = s.includes(" ");
+        <text x="200" y="190" font-weight="800" font-size="22">${esc(hubBig)}</text>
+        <text x="200" y="214" font-weight="600" font-size="13">${esc(hubSmall)}</text></g>` +
+      subs.map((s, i) => { const [x, y] = at(-Math.PI / 2 + i * step, 150), two = s.length > 10 && s.includes(" ");
         return `<g class="nd" style="transition-delay:${500 + i * 110}ms"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="42" class="nc"/>
           ${two ? s.split(" ").map((w, k) => `<text x="${x.toFixed(1)}" y="${(y - 8 + k * 16).toFixed(1)}" font-weight="700" font-size="13">${w}</text>`).join("")
             : `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" font-weight="700" font-size="14">${s}</text>`}</g>`; }).join("");
@@ -293,7 +303,7 @@
   menu.addEventListener("pointerleave", () => movePill(null));
   menu.addEventListener("focusout", () => movePill(null));
 
-  window.PR_READY.then(() => { if (window.Lenis && !reduce) lenis = new window.Lenis({ lerp: 0.085, smoothWheel: true }); });
+  window.PR_READY.then(() => { if (window.Lenis && !reduce) window.PR_LENIS = lenis = new window.Lenis({ lerp: 0.085, smoothWheel: true }); });
   document.addEventListener("click", (e) => {
     const a = e.target.closest('a[href^="#"]');
     if (!a || a.hasAttribute("data-showdown")) return;
