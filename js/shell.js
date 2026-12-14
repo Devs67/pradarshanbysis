@@ -30,15 +30,19 @@
   const fontsIn = document.fonts ? Promise.race([document.fonts.ready, sleep(1500)]) : Promise.resolve();
   fontsIn.then(fit);
 
-  /* ---------- scroll: the masthead word shrinks into the header ---------- */
+  /* ---------- scroll: the masthead word and the school logo shrink into the header ---------- */
   if (mast && !reduce) {
     root.classList.add("has-mast");
-    const nav = $("#nav"), name = $("#bName");
-    let base = null;
+    const nav = $("#nav"), name = $("#bName"), hl = $("#heroLogo"), bl = nav.querySelector(".b-logo");
+    let base = null, lb = null;
     const measure = () => {
       mw.style.transform = "";
       const r = mw.getBoundingClientRect();
       base = { x: r.left, y: r.top + scrollY, fs: parseFloat(getComputedStyle(mast).fontSize) };
+      if (hl && bl) {
+        const cs = getComputedStyle(hl);
+        lb = { iw: hl.offsetWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) }; /* the logo itself, inside its white box */
+      }
     };
     addEventListener("resize", () => { fit(); measure(); });
     fontsIn.then(measure);
@@ -49,6 +53,19 @@
         const p = Math.min(1, Math.max(0, scrollY / D)), e = p * p * (3 - 2 * p);
         mw.style.transform = p ? `translate(${((n.left - base.x) * e).toFixed(2)}px,0) scale(${(1 + (s - 1) * e).toFixed(4)})` : "";
         mw.style.visibility = p >= 1 ? "hidden" : "";
+        if (lb) {
+          /* the logo has its own path: it rises with the page until it is level with the header logo,
+             moving left early (ease-out) so it never crosses the menu, and sheds its white box on the way */
+          /* where the logo sits in the layout right now (offsets ignore transforms and its entrance animation) */
+          const o = hl.offsetParent.getBoundingClientRect(), cx = o.left + hl.offsetLeft + hl.offsetWidth / 2, cy = o.top + hl.offsetTop + hl.offsetHeight / 2;
+          const t = bl.getBoundingClientRect(), tx = t.left + t.width / 2, ty = t.top + t.height / 2, k = t.width / lb.iw;
+          const q = Math.min(1, Math.max(0, scrollY / Math.max(1, cy + scrollY - ty))), eo = 1 - Math.pow(1 - q, 3);
+          hl.style.transform = q ? `translate(${((tx - cx) * eo).toFixed(2)}px,${((ty - cy) * q).toFixed(2)}px) scale(${(1 + (k - 1) * eo).toFixed(4)})` : "";
+          hl.style.setProperty("--bx", (1 - eo).toFixed(3));
+          hl.style.visibility = p >= 1 ? "hidden" : "";
+          hl.style.zIndex = q > 0 && p < 1 ? 61 : "";
+          hl.classList.toggle("flying", q > 0);
+        }
         mast.style.zIndex = p > 0 && p < 1 ? 61 : "";       /* above the header only while it travels */
         nav.classList.toggle("brand-shown", p >= 1);
       }
