@@ -137,17 +137,18 @@
   };
   const openGoal = (n) => {
     current = n;
-    const g = G[n - 1], idus = (window.IDUS || []).filter((d) => d.sdg === n);
+    const g = G[n - 1], work = (window.WORK || []).filter((d) => d.sdgs.includes(n));
     sheet.style.setProperty("--c", g.color);
     $("#sNum").textContent = n;
     $("#sKicker").textContent = `Sustainable Development Goal ${n}`;
     $("#s-title").textContent = g.name;
     $("#sBody").innerHTML = `<p class="goal">${esc(g.goal)}</p>
-      <h4>IDUs on this goal</h4>` + (idus.length ? idus.map((d) => `<div class="idu"><b>${esc(d.title)}</b>
-        <small>${esc([d.grade, (d.students || []).join(", ")].filter(Boolean).join(" · "))}</small>
+      <h4>This year's projects</h4>` + (work.length ? work.map((d) => `<div class="idu"><b>${esc(d.title)}</b>
+        <small>${esc([d.grade, (d.team || []).join(", ")].filter(Boolean).join(" · "))}</small>
         ${d.summary ? `<p>${esc(d.summary)}</p>` : ""}
-        <div class="subs">${(d.subjects || []).map((s) => `<span>${esc(s)}</span>`).join("")}</div></div>`).join("")
-      : `<p class="empty">This year's IDUs for this goal are being added.</p>`);
+        <a class="s-link" href="work.html#p-${esc(d.id)}">${(d.decks || []).length ? "Read the presentation" : "See the project"} →</a></div>`).join("")
+        + `<a class="s-link" href="work.html#sdg-${n}">All the work on this goal →</a>`
+      : `<p class="empty">No projects on this goal have been added yet.</p>`);
     $("#sFoot").hidden = false;
     history.replaceState(null, "", "#sdg-" + n);
     showSheet();

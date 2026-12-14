@@ -126,14 +126,85 @@ window.VOICES = {
 };
 
 window.MOMENTS = [
-  { title: "Leadership Review Walk", photo: "", href: "visit.html", sdgs: [4, 17, 16] },
+  { title: "Leadership Review Walk", photo: "images/2026-27/photos/walk/mg_9541-s.webp", href: "visit.html", sdgs: [4, 17, 16] },
   { title: "Reel to Real: SDG Movie Day", photo: "", href: null, sdgs: [13, 14, 15] },
   { title: "SDG Showdown, run by MYP4", photo: "", href: "SHOWDOWN", sdgs: [7, 11, 3] }
 ];
 
-/* IDUs for this year. Each one appears in its SDG's panel on the wheel.
-   { sdg: 13, title: "…", grade: "MYP 3", subjects: ["Sciences", "Design"], students: ["…"], summary: "…" } */
-window.IDUS = [];
+/* ------------------------------------------------------------
+   STUDENT WORK 2026–27 (work.html). Each project also appears in its goal's panel on the wheel.
+   sdgs: the goals it serves, main goal first.  grade: leave "" when not known.
+   decks: presentations shown page by page; each name is a folder in images/2026-27/work/
+     (page images 01.webp, 02.webp … and small copies 01-t.webp …). Page counts live in WORK_MEDIA below.
+   photos: a folder in images/2026-27/photos/.  file: a download, such as a PowerPoint.
+   ------------------------------------------------------------ */
+window.WORK = [
+  { id: "grow-more-spend-less", sdgs: [1, 2, 12], title: "Grow More, Spend Less", grade: "MYP 4",
+    team: ["Yatish", "Anirudh", "Suchith", "Tatva"],
+    summary: "Kitchen-garden kits made from recycled bottles. Can reusing plastic bottles help families grow some greens at an affordable cost? Three kits, six bottles, and a plan to measure real costs and harvests.",
+    decks: [], file: { href: "content/2026-27/grow-more-spend-less.pptx", label: "Download the presentation (PowerPoint)" } },
+  { id: "zero-hunger", sdgs: [2], title: "Zero Hunger", grade: "MYP 1",
+    team: ["Avyan", "Ashwath", "Vansh", "Vishwa", "Imroz"],
+    summary: "Simple ways for families without a farm, or the money for vegetables, to grow their own food, with three planter designs made from bottles, trays and straws.",
+    decks: ["sdg2-zero-hunger", "sdg2-designs"], photos: "sdg2" },
+  { id: "health-and-safety", sdgs: [3], title: "Health & Safety", grade: "", team: [],
+    summary: "A guide to everyday health: eating well, staying active, personal hygiene, and why these habits matter.",
+    decks: ["sdg3-health-safety"] },
+  { id: "healthy-students", sdgs: [3], title: "Healthy Students, Safer Communities", grade: "", team: [],
+    summary: "School advocacy for SDG 3: small, visible habits that make health and well-being practical and shared.",
+    decks: ["sdg3-healthy-students"] },
+  { id: "quality-education", sdgs: [4], title: "Quality Education", grade: "MYP 2",
+    team: ["Reyansh", "Shrigvith", "Chitral", "Srivastav", "Mansujal", "Darsh", "Arsh", "Teja", "Avyukth"],
+    summary: "Many schools lack proper equipment. The team made three study aids from recycled waste, so students can learn with interactive models as well as notebooks.",
+    decks: ["sdg4-quality-education"] },
+  { id: "clean-water", sdgs: [6], title: "Clean Water & Sanitation", grade: "MYP 2",
+    team: ["Likhit", "Drithvik", "Vihaan C", "Suryansh", "Jaivardhan", "Vishik", "Sonu", "Shivansh"],
+    summary: "Three products for clean water and sanitation: an animal water filter, soap pellets and a trekking filter.",
+    decks: ["sdg6-clean-water"] },
+  { id: "harness-the-wind", sdgs: [7], title: "Harness the Wind, Power a Greener Sreenidhi", grade: "", team: [],
+    summary: "A working model wind turbine built from waste materials that lights an LED, and a plan for testing where wind energy could work around the school.",
+    decks: ["sdg7-wind"] },
+  { id: "desk-organiser", sdgs: [8], title: "The Interchangeable Desk Organiser", grade: "MYP 2",
+    team: ["Ronith", "Arnav", "Pranav", "Ayansh"],
+    summary: "A cardboard desk organiser whose dividers can be moved to suit each worker's needs, plus a paper organiser: products that link design, enterprise and decent work.",
+    decks: ["sdg8-desk-organiser"] },
+  { id: "reworx-eco", sdgs: [8], title: "ReWorx Eco", grade: "MYP 2", team: ["Yashaswini", "Kriti"],
+    summary: "Waste today, resources tomorrow: a pitch for a small business that turns discarded newspapers and craft materials into useful stationery.",
+    decks: ["sdg8-reworx"] },
+  { id: "equality-and-human-rights", sdgs: [10], title: "Equality and Human Rights", grade: "", team: [],
+    summary: "How unequal opportunities hold people back, whether through money, disability or culture, and the solutions already in use, from scholarships to ramps.",
+    decks: ["sdg10-reduced-inequalities"], photos: "sdg10" },
+  { id: "beyond-barriers", sdgs: [10, 12], title: "Beyond Barriers", grade: "", team: ["Krisha", "Aaradhya T"],
+    summary: "Two products, SpaceForAll and ReStitch, that make everyday spaces and resources more accessible while reusing what would be thrown away.",
+    decks: ["sdg10-beyond-barriers"] },
+  { id: "sustainable-cities", sdgs: [11], title: "Sustainable Cities and Communities", grade: "",
+    team: ["Anekan", "Adrith", "Xerxeces", "Monish", "Kiansh", "Jai", "Ritvik"],
+    summary: "Disaster risk reduction and sustainable transport: what makes a city safer and greener for the people who live in it.",
+    decks: ["sdg11-cities"] },
+  { id: "bookmarks-bands-plant-pots", sdgs: [12], title: "Bookmarks, Bands and Plant Pots", grade: "MYP 3",
+    team: ["Advika", "Daanya", "Pragnya"],
+    summary: "Paper bands, bookmarks and plant pots made from old newspapers, storybook pages and recycled cardboard, each one different.",
+    decks: ["sdg12-products", "sdg12-paper-products"] },
+  { id: "climate-action", sdgs: [13], title: "Climate Action", grade: "",
+    team: ["Vanmayee", "Lakshmi", "Anika", "Kriti M", "Jhanvi"],
+    summary: "A self-watering plant made from a recycled bottle and yarn, and a cardboard insulation house: small ways to save water and energy as the climate changes.",
+    decks: ["sdg13-climate"] },
+  { id: "life-below-water", sdgs: [14], title: "Life Below Water: Turning Waste into Solutions", grade: "MYP 3",
+    team: ["Adhvik", "Nirvin", "Yathin", "Ridhaansh", "Joshua V", "Vahin", "Joshua S"],
+    summary: "Prototypes built from reused and natural materials, such as mesh, rope, coconut husk and old bottles, to stop plastic and oil reaching rivers and the sea.",
+    decks: ["sdg14-turning-waste", "sdg14-life-below-water"] },
+  { id: "ecobin-ecoworld", sdgs: [15], title: "EcoBin and EcoWorld", grade: "",
+    team: ["Senna", "Shaurya", "Mehdi", "Manish", "Sarvagna", "Kayaan", "Vihaan"],
+    summary: "A three-compartment waste segregation bin for schools, and a miniature model showing two futures for our land, both made from recycled cardboard.",
+    decks: ["sdg15-ecobin", "sdg15-ecoworld"] },
+  { id: "peace-and-justice", sdgs: [16], title: "Peace, Justice and Strong Institutions", grade: "MYP 1", team: [],
+    summary: "A documentary about peace and justice, with a board game and posters the group made to go with it.",
+    decks: [], photos: "sdg16" },
+  { id: "partnerships", sdgs: [17], title: "Partnerships for the Goals", grade: "MYP 1",
+    team: ["Vishrut", "Ayank", "Prabhat", "Vikranth", "Hanshal", "Roshan"],
+    summary: "A two-act short film showing students how to use the SDGs at home, bins made from recycled cardboard for litter-prone spots, and origami from waste paper.",
+    decks: ["sdg17-partnerships"], photos: "sdg17" }
+];
 
 /* ------------------------------------------------------------
    THE THREE INNER PAGES: Leadership Visit, Supervisors' Reports, Behind the Wheel
@@ -164,27 +235,33 @@ window.VISIT = {
     { todo: true, by: "Ms. Aprajita", role: "SDG Ambassador", quote: "Her reflection on the walk and on what the students built." },
     { todo: true, by: "Ms. Sonal Shrivastava", role: "MYP Coordinator", quote: "Her reflection on the walk and on what the students built." }
   ],
-  photos: [] /* e.g. { src: "images/2026-27/visit-01.jpg", caption: "…" } */
+  photos: "walk" /* a folder in images/2026-27/photos/, listed in WORK_MEDIA below */
 };
 
 /* reports.html — the MYP4 student supervisors' cohort reports */
 window.REPORTS = {
   stats: [
-    { todo: true, n: 0, label: "Student supervisors" },
-    { todo: true, n: 0, label: "Cohorts supervised" },
-    { todo: true, n: 0, label: "Models built" }
+    { n: 2, label: "Cohort reports" },
+    { n: 14, label: "Groups mentored" },
+    { n: 11, label: "Goals covered" }
   ],
-  /* one entry per cohort. grade groups the reports into tabs (e.g. "MYP 1"). href: a link to the full report, e.g. on Google Drive */
+  /* one entry per cohort. grade groups the reports into tabs (e.g. "MYP 1"). href: a link to the full report */
   reports: [
-    { todo: true, grade: "", cohort: "Grade · Section", supervisors: ["Supervisor name", "Supervisor name"], sdgs: [], summary: "What this cohort set out to solve, and how they got there.", highlights: ["A highlight from the report", "Another highlight"], href: "" },
-    { todo: true, grade: "", cohort: "Grade · Section", supervisors: ["Supervisor name", "Supervisor name"], sdgs: [], summary: "What this cohort set out to solve, and how they got there.", highlights: ["A highlight from the report", "Another highlight"], href: "" },
-    { todo: true, grade: "", cohort: "Grade · Section", supervisors: ["Supervisor name", "Supervisor name"], sdgs: [], summary: "What this cohort set out to solve, and how they got there.", highlights: ["A highlight from the report", "Another highlight"], href: "" },
-    { todo: true, grade: "", cohort: "Grade · Section", supervisors: ["Supervisor name", "Supervisor name"], sdgs: [], summary: "What this cohort set out to solve, and how they got there.", highlights: ["A highlight from the report", "Another highlight"], href: "" }
+    { grade: "MYP 1", cohort: "MYP 1 supervisor team", supervisors: ["Om", "Meru", "Rithvik", "Pranav"], sdgs: [17, 10, 16, 3, 2, 1],
+      summary: "We helped MYP 1 students turn SDG ideas into products through mentoring, finding resources, support with making and video, and progress reviews. We checked work midway and gave feedback to help groups improve.",
+      highlights: ["Seven groups across six goals, from a vertical vegetable garden with drip irrigation to documentaries on peace, justice and partnership",
+        "A midway progress test for every group, with feedback on what to finish next",
+        "Om and Meru helped Prabhat's group make its SDG 17 documentary"], href: "" },
+    { grade: "MYP 3", cohort: "MYP 3, supervised by MYP 4", supervisors: ["Polasani Samanyu Rao", "Varshil Vallur", "Falak Gupta"], sdgs: [7, 8, 10, 12, 14, 15],
+      summary: "We guided about 25 MYP 3 students in seven groups through their SDG journey, helping them build models for Pradarshan. In about a month most groups finished all three of their models.",
+      highlights: ["Wind turbines, solar panels, sustainable buildings, plant pots, oil-spill kits and river trash collectors, mostly from recycled cardboard",
+        "Three review rounds, marked on one shared grading sheet",
+        "On exhibition day we showed teachers around and introduced them to the projects"],
+      href: "content/2026-27/myp4-supervisors-report.pdf" }
   ],
   learnt: [
-    { todo: true, quote: "What supervising a younger cohort taught them.", name: "Supervisor name", grade: "MYP4" },
-    { todo: true, quote: "What supervising a younger cohort taught them.", name: "Supervisor name", grade: "MYP4" },
-    { todo: true, quote: "What supervising a younger cohort taught them.", name: "Supervisor name", grade: "MYP4" }
+    { quote: "Leadership is not only about supervising people; it also means helping them overcome practical challenges.", name: "Om", grade: "MYP 1 supervisor team" },
+    { quote: "Leadership involves more than giving instructions. It also means being responsible, patient and supportive.", name: "MYP 4 supervisors", grade: "for MYP 3" }
   ]
 };
 
@@ -203,4 +280,41 @@ window.COLEADS = {
     { todo: true, title: "What we would change", text: ["What we learnt, and what we would do differently."] },
     { todo: true, title: "What comes next", text: ["Where Pradarshan goes from here."] }
   ]
+};
+
+/* Generated from the converted files: pages in each presentation [pages, width, height],
+   and the photos in each folder [file, width, height]. */
+window.WORK_MEDIA = {
+  decks: {
+    "sdg2-zero-hunger":[7,1600,1131],
+    "sdg2-designs":[3,1508,2133],
+    "sdg3-health-safety":[7,1600,900],
+    "sdg3-healthy-students":[13,1600,900],
+    "sdg4-quality-education":[16,1600,900],
+    "sdg6-clean-water":[16,1600,900],
+    "sdg7-wind":[10,1600,902],
+    "sdg8-desk-organiser":[8,1600,900],
+    "sdg8-reworx":[21,1600,900],
+    "sdg10-reduced-inequalities":[10,1600,900],
+    "sdg10-beyond-barriers":[9,1600,900],
+    "sdg11-cities":[10,1600,900],
+    "sdg12-paper-products":[7,1600,900],
+    "sdg12-products":[5,1600,900],
+    "sdg13-climate":[9,1600,900],
+    "sdg14-turning-waste":[10,1600,902],
+    "sdg14-life-below-water":[9,1600,901],
+    "sdg15-ecobin":[6,1600,900],
+    "sdg15-ecoworld":[7,1600,900],
+    "sdg17-partnerships":[11,1600,900]},
+  photos: {
+    "walk":[["img_7774",1200,1600],["img_7775",1200,1600],["img_7776",1200,1600],["mg_9507",1600,1067],["mg_9508",1600,1067],["mg_9509",1600,1067],["mg_9511",1600,1067],["mg_9512",1600,1067],["mg_9513",1600,1067],["mg_9540",1600,1067],["mg_9541",1600,1067],["mg_9554",1600,1067],["mg_9555",1600,1067],["mg_9556",1600,1067],["mg_9557",1600,1067],["mg_9581",1600,1067],["mg_9583",1600,1067],["mg_9585",1600,1067],["mg_9586",1600,1067],["mg_9588",1600,1067],["mg_9589",1600,1067],["mg_9590",1600,1067],["mg_9591",1600,1067],["mg_9592",1600,1067],["mg_9593",1600,1067],["mg_9594",1600,1067],["mg_9595",1600,1067],["mg_9596",1600,1067],["mg_9612",1600,1067],["mg_9619",1600,1067],["mg_9627",1600,1067],["mg_9628",1600,1067],["mg_9629",1600,1067],["mg_9631",1600,1067]],
+    "myp1":[["img_2233",1600,1200],["img_2239",1200,1600],["img_2240",1200,1600],["img_2241",1200,1600],["img_2267",1600,1200],["img_2268",1600,1200],["img_2578",1600,1200],["img_2579",1600,1200],["img_7675",1600,1200],["img_7677",1600,1200],["img_7678",1600,1200],["img_7763",1600,1200],["img_7764",1600,1200],["img_7765",1600,1200],["img_7766",1600,1200],["img_7783",1600,1200],["img_7784",1200,1600],["img_7786",1600,1200],["img_7787",1200,1600]],
+    "myp2":[["img_2269",1600,1200],["img_2270",1600,1200],["img_2271",1200,1600],["img_2272",1200,1600],["img_2273",1200,1600],["img_2298",1600,1200],["img_2299",1600,1200],["img_2300",1200,1600],["img_2301",1200,1600],["img_7777",1600,1200],["img_7778",1600,1200],["img_7779",1600,1200],["img_7780",1200,1600],["img_7781",1200,1600],["img_7782",1200,1600],["img_7785",1200,1600]],
+    "myp3":[["img_2482",1200,1600],["img_2483",1200,1600],["img_2484",1600,1200],["img_2485",1600,1200],["img_2486",1600,1200],["img_2487",1200,1600],["img_2491",1600,1200],["img_2515",1600,1200],["img_2578",1600,1200],["img_2579",1600,1200],["img_2584",1600,1200],["img_2585",1600,1200],["img_2586",1600,1200],["img_2587",1600,1200],["img_2588",1600,1200],["img_2589",1600,1200],["img_2590",1600,1200],["img_2591",1600,1200],["img_2592",1200,1600],["img_2593",1600,1200],["img_7767",1200,1600],["img_7768",1200,1600],["img_7769",1600,1200],["img_7770",1200,1600],["img_7771",1200,1600],["img_7772",1200,1600],["img_7773",1600,1200],["img_7790",1200,1600],["img_7791",1200,1600],["img_7792",1200,1600]],
+    "myp4":[["img_2511",1200,1600]],
+    "sdg2":[["img_1862",471,352],["img_1863",402,266],["img_1864",539,382]],
+    "sdg10":[["img_6689",1600,1200],["img_6693",1600,1200],["img_6697",1600,1542],["img_6698",1600,1200],["img_6699",1600,1200]],
+    "sdg16":[["img_0705",1600,1200],["img_0706",1600,1200],["img_6922",1600,1200],["img_6924",1600,1200]],
+    "sdg17":[["film-1",794,1018],["film-2",1600,737]]
+  }
 };
