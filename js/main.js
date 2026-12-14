@@ -188,10 +188,6 @@
   centre.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openRing(R.centre); } });
 
   /* ---------------- sections ---------------- */
-  /* support: a bento grid. The ambassador gets the big photo tile; the others show initials */
-  $("#support").innerHTML = window.SUPPORT.map((s, i) => `<a class="card rv t-${s.tone}${s.photo ? " c-big" : ""}${s.big ? " c-lg" : ""}" href="${esc(s.href)}" style="transition-delay:${i * 80}ms">
-    ${s.photo ? `<span class="c-pic"><img src="${esc(s.photo)}" alt="" width="800" height="852" loading="lazy"></span>`
-      : `<span class="c-mono" aria-hidden="true">${(s.mono || []).map((t, k) => `<em${t.length > 2 ? " class=\"long\"" : ""} style="--k:${k}">${esc(t)}</em>`).join("")}</span>`}<small>${esc(s.role)}</small><b>${esc(s.name)}</b><span class="c-note">${esc(s.note)}</span><i aria-hidden="true">→</i></a>`).join("");
   $("#myp").innerHTML = window.MYP.map((m, i) => `<div class="rv" style="transition-delay:${(i % 2) * 70 + Math.floor(i / 2) * 90}ms"><dt>${esc(m.k)}</dt><dd>${esc(m.v)}</dd></div>`).join("");
 
   /* small turning SDG rings that echo the wheel: beside the MYP list, and on this year's card */
@@ -411,8 +407,25 @@
     });
     wheelBox.addEventListener("pointerleave", () => { tx = 0; ty = 0; });
   }
+  /* leaders' film: play loads the (privacy-enhanced) YouTube player in place of the preview */
+  const film = $("#leadFilm");
+  film.querySelector(".lf-play").addEventListener("click", (e) => {
+    const id = film.dataset.yt, label = e.currentTarget.getAttribute("aria-label").replace("Play the video: ", "");
+    e.currentTarget.outerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="${esc(label)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+  });
+  /* the frame grows from 86% to full size, and its corners tighten, as it rises into view */
+  const filmTick = () => {
+    if (reduce) return;
+    const r = film.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > innerHeight) return;
+    const p = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight * 0.75)));
+    const e = 1 - Math.pow(1 - p, 3);
+    film.style.setProperty("--s", (0.86 + 0.14 * e).toFixed(4));
+    film.style.setProperty("--r", (48 - 24 * e).toFixed(1) + "px");
+  };
   const frame = (t) => {
     lenis && lenis.raf(t);
+    filmTick();
     nav.classList.toggle("small", scrollY > 30);
     yrsTick();
     if (!reduce) {

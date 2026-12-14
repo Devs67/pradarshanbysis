@@ -46,12 +46,12 @@
 
   /* the other two pages, and the way back to the wheel */
   const PAGES = [
-    { href: "visit.html", kind: "visit", k: "Leadership visit", t: "The Leadership Review Walk" },
+    { href: "team.html", kind: "team", k: "The team", t: "The team behind Pradarshan" },
     { href: "reports.html", kind: "reports", k: "Service as Action", t: "Supervisors' Reports" },
     { href: "coleads.html", kind: "coleads", k: "Our reflection", t: "Behind the Wheel" },
     { href: "index.html#sdgs", kind: "home", k: "Pradarshan 2026–27", t: "Back to the SDG wheel" }
   ];
-  $("#pNext").innerHTML = PAGES.filter((p) => p.kind !== KIND).map((p, i) =>
+  $("#pNext").innerHTML = PAGES.filter((p) => p.kind !== KIND).slice(0, 3).map((p, i) =>
     `<a class="pn rv" href="${p.href}" style="transition-delay:${i * 90}ms"><small>${esc(p.k)}</small><b>${esc(p.t)}</b><i aria-hidden="true">→</i></a>`).join("");
 
   /* a turning ring of the 17 goals (Behind the Wheel) */
@@ -60,6 +60,21 @@
     return `<g class="cw-g">${G.map((g, i) => `<circle cx="100" cy="100" r="${r}" fill="none" stroke="${soften(g.color)}" stroke-width="${w}"
       stroke-dasharray="${(seg - 2).toFixed(2)} ${C.toFixed(2)}" stroke-dashoffset="${(-i * seg).toFixed(2)}" transform="rotate(-90 100 100)"/>`).join("")}</g>`;
   };
+
+  /* ---------------- Team ---------------- */
+  if (KIND === "team") {
+    facts(null);
+    /* support: a bento grid. The ambassador gets the big photo tile; the others show initials */
+    $("#support").innerHTML = window.SUPPORT.map((s, i) => `<a class="card rv t-${s.tone}${s.photo ? " c-big" : ""}${s.big ? " c-lg" : ""}" href="${esc(s.href)}" style="transition-delay:${i * 80}ms">
+      ${s.photo ? `<span class="c-pic"><img src="${esc(s.photo)}" alt="" width="800" height="852" loading="lazy"></span>`
+        : `<span class="c-mono" aria-hidden="true">${(s.mono || []).map((t, k) => `<em${t.length > 2 ? " class=\"long\"" : ""} style="--k:${k}">${esc(t)}</em>`).join("")}</span>`}<small>${esc(s.role)}</small><b>${esc(s.name)}</b><span class="c-note">${esc(s.note)}</span><i aria-hidden="true">→</i></a>`).join("");
+    /* the hero: everyone in the support system as a loose cluster of circles, each drifting on its own beat */
+    const SPOTS = [[50, 47, 46], [17, 21, 22], [84, 19, 20], [12, 73, 18], [87, 75, 20], [50, 91, 16]];
+    $("#teamArt").innerHTML = `<svg class="ta-orbit" viewBox="0 0 100 100"><circle cx="50" cy="50" r="38"/></svg>` +
+      window.SUPPORT.slice(0, SPOTS.length).map((s, i) => { const [x, y, w] = SPOTS[i];
+        return `<span class="ta t-${s.tone}" style="left:${x}%;top:${y}%;width:${w}%;--k:${i}" title="${esc(s.name)}">${s.photo
+          ? `<img src="${esc(s.photo)}" alt="">` : `<b${(s.mono || [""]).join("").length > 2 ? ' class="long"' : ""}>${esc((s.mono || [initials(s.name)]).join(""))}</b>`}</span>`; }).join("");
+  }
 
   /* ---------------- Leadership Visit ---------------- */
   let routeTick = () => {};

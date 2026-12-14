@@ -19,6 +19,19 @@
 .p-copy .lede{animation-delay:.55s}
 .p-copy .p-facts{animation-delay:.75s}
 
+/* ---------- Team: a cluster of everyone in the support system ---------- */
+.team-art{position:relative;width:min(100%,460px);aspect-ratio:1;margin-left:auto}
+.ta-orbit{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ta-orbit circle{fill:none;stroke:var(--line);stroke-width:.5;stroke-dasharray:2 2;transform-origin:50px 50px;animation:taspin 60s linear infinite}
+@keyframes taspin{to{transform:rotate(360deg)}}
+.ta{position:absolute;display:grid;place-items:center;aspect-ratio:1;border-radius:50%;overflow:hidden;background:color-mix(in srgb,var(--tone) 12%,#fff);box-shadow:0 0 0 5px #fff,0 22px 44px -22px rgba(26,39,71,.45);transform:translate(-50%,-50%);animation:tapop 1.1s var(--spring) backwards,tafloat 6s ease-in-out infinite alternate;animation-delay:calc(.25s + var(--k) * .1s),calc(var(--k) * -1.3s)}
+.ta img{width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+.ta b{color:var(--tone);font:800 clamp(18px,2.2vw,28px) Montserrat,sans-serif;letter-spacing:-.03em}
+.ta b.long{font-size:clamp(12px,1.3vw,16px)}
+@keyframes tapop{from{opacity:0;transform:translate(-50%,-50%) scale(.3)}}
+@keyframes tafloat{from{translate:0 -5px}to{translate:0 5px}}
+.team-art:hover .ta{animation-play-state:running,paused}
+
 /* ---------- Leadership Visit: the two who walked ---------- */
 /* the two who walked: matching arches, the second set lower */
 .vh-art{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,1.8vw,24px);align-items:start;width:min(100%,540px);margin-left:auto}
@@ -169,6 +182,7 @@
 @media(max-width:900px){
   .p-hero{grid-template-columns:minmax(0,1fr)}
   .vh-art{margin:0 auto}
+  .team-art{width:min(100%,360px);margin:0 auto}
   .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
   .stat{flex-direction:column;gap:6px}
   .stat:nth-child(n){margin-left:0}
@@ -192,5 +206,5 @@
   .ch-art{width:min(100%,320px)}
 }
 @media(prefers-reduced-motion:reduce){
-  .vh-p,.ch-art,.cw-mid em{animation:none}
+  .vh-p,.ch-art,.cw-mid em,.ta,.ta-orbit circle{animation:none}
 }
