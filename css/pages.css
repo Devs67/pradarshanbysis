@@ -1,0 +1,196 @@
+/* Inner pages: Leadership Visit, Supervisors' Reports, Behind the Wheel. Built on style.css. */
+
+/* ---------- placeholders: dashed boxes until the real content is in ---------- */
+.todo{box-shadow:0 0 0 2px var(--line) inset!important;background:repeating-linear-gradient(135deg,#fff 0 10px,rgba(26,39,71,.03) 10px 20px)!important}
+.todo-tag{display:block;margin:0 0 10px;color:var(--orange);font:700 11px Montserrat,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+
+/* ---------- hero ---------- */
+.p-hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,5vw,72px);align-items:center;max-width:1320px;margin:0 auto;padding:clamp(28px,5vw,64px) max(4vw,16px) clamp(24px,4vw,48px)}
+.p-title{font-size:clamp(38px,5.6vw,72px);font-weight:800;letter-spacing:-.035em;max-width:11em}
+.p-hero .lede{margin:20px 0 0;max-width:32em}
+.p-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:clamp(26px,3.4vw,40px) 0 0;padding:0;max-width:34em;border-top:1px solid var(--line)}
+.p-facts div{padding:16px 16px 0 0}
+.p-facts div+div{padding-left:16px;border-left:1px solid var(--line)}
+.p-facts div.todo{background:none!important;box-shadow:none!important}
+.p-facts div.todo dd{color:var(--soft);opacity:.55}
+.p-facts dt{color:var(--soft);font:700 11px Montserrat,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.p-facts dd{margin:6px 0 0;color:var(--navy);font:800 19px/1.2 Montserrat,sans-serif;letter-spacing:-.02em}
+.p-copy .rise:nth-child(1){animation-delay:.05s}
+.p-copy .lede{animation-delay:.55s}
+.p-copy .p-facts{animation-delay:.75s}
+
+/* ---------- Leadership Visit: the two who walked ---------- */
+/* the two who walked: matching arches, the second set lower */
+.vh-art{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,1.8vw,24px);align-items:start;width:min(100%,540px);margin-left:auto}
+.vh-p{margin:0;animation:popin 1.2s var(--ease) backwards}
+.vh-1{margin-top:22%;animation-delay:.3s}
+.vh-ph{display:grid;place-items:center;aspect-ratio:3/4;overflow:hidden;border-radius:999px 999px 26px 26px;box-shadow:0 30px 60px -34px rgba(26,39,71,.55)}
+.vh-ph img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 22%;transition:transform 1.4s var(--ease)}
+.vh-p:hover .vh-ph img{transform:scale(1.05)}
+.vh-1 .vh-ph{background:linear-gradient(160deg,color-mix(in srgb,#2A9D8F 16%,#fff),color-mix(in srgb,#2A9D8F 30%,#fff))}
+.vh-ini{color:#2A9D8F;font:800 clamp(44px,5vw,68px) Montserrat,sans-serif;letter-spacing:-.04em;transition:transform .8s var(--spring)}
+.vh-p:hover .vh-ini{transform:scale(1.08) rotate(-6deg)}
+.vh-p figcaption{margin-top:14px}
+.vh-p b:not(.vh-ini){display:block;color:var(--navy);font:800 17px/1.2 Montserrat,sans-serif}
+.vh-p small{display:block;margin-top:3px;color:var(--soft);font-size:14px}
+@keyframes popin{from{opacity:0;transform:translateY(40px) scale(.94)}}
+
+/* ---------- Leadership Visit: the route, a line that fills as you scroll ---------- */
+.route{position:relative;list-style:none;margin:0;padding:0 0 0 clamp(64px,7vw,92px);--p:0}
+.route::before,.route::after{content:"";position:absolute;left:clamp(27px,3vw,39px);top:28px;bottom:28px;width:3px;border-radius:3px;background:var(--line)}
+.route::after{background:linear-gradient(var(--red),var(--sky));transform:scaleY(var(--p));transform-origin:50% 0}
+.stop{position:relative}
+.stop+.stop{margin-top:clamp(22px,3vw,36px)}
+.st-dot{position:absolute;left:calc(-1 * clamp(64px,7vw,92px));top:6px;z-index:1;display:grid;place-items:center;width:clamp(56px,6vw,80px);aspect-ratio:1;border-radius:50%;background:#fff;color:var(--soft);font:800 clamp(15px,1.5vw,19px) Montserrat,sans-serif;box-shadow:0 0 0 3px var(--line) inset;transition:background .6s var(--ease),color .6s var(--ease),box-shadow .6s var(--ease),transform .8s var(--spring)}
+.st-dot.lit{background:var(--c,var(--red));color:#fff;box-shadow:0 0 0 6px color-mix(in srgb,var(--c,var(--red)) 18%,#fff);transform:scale(1.06)}
+.st-card{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;padding:clamp(22px,2.6vw,34px);border-radius:26px;background:var(--tint);transition:transform .7s var(--ease),box-shadow .7s var(--ease)}
+.st-card.has-pic{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+.st-card:hover{transform:translateY(-4px);box-shadow:0 26px 50px -34px rgba(26,39,71,.5)}
+.st-where{margin:0;color:var(--red);font:700 12px Montserrat,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.st-card h3{margin-top:8px;font-size:clamp(21px,2vw,27px);font-weight:800}
+.st-card p{margin:12px 0 0;color:var(--soft);max-width:40em}
+.st-card blockquote{margin:18px 0 0;padding-left:16px;border-left:3px solid var(--c,var(--red));color:var(--navy);font:italic 400 clamp(20px,1.9vw,25px)/1.3 "Instrument Serif",Georgia,serif}
+.st-pic{width:100%;height:100%;min-height:200px;object-fit:cover;border-radius:18px}
+.js .stop.rv{transform:translateX(50px)}
+.js .stop.rv.in{transform:none}
+
+/* SDG squares */
+.sq{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.sq b{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--c);color:#fff;font:800 12px Montserrat,sans-serif;transition:transform .5s var(--spring)}
+.sq b:hover{transform:translateY(-3px) rotate(-6deg)}
+
+/* ---------- Leadership Visit: words and photos ---------- */
+.words{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.wq{display:flex;flex-direction:column;justify-content:space-between;gap:28px;margin:0;padding:clamp(26px,3vw,40px);border-radius:28px;background:var(--tint)}
+.wq blockquote{margin:0;color:var(--navy);font:italic 400 clamp(24px,2.5vw,34px)/1.2 "Instrument Serif",Georgia,serif}
+.wq figcaption{display:flex;align-items:center;gap:14px}
+.wq figcaption img,.wq-mono{flex:none;width:54px;height:54px;border-radius:50%;object-fit:cover;object-position:50% 25%}
+.wq-mono{display:grid;place-items:center;background:#fff;color:#2A9D8F;font:800 17px Montserrat,sans-serif}
+.wq b{display:block;color:var(--navy);font:800 16px Montserrat,sans-serif}
+.wq small{color:var(--soft);font-size:14px}
+.js .wq.rv:nth-child(even){transition-delay:.12s}
+.strip{display:flex;gap:18px;overflow-x:auto;margin:0 calc(-1 * max(4vw,16px));padding:4px max(4vw,16px) 18px;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.sp{flex:none;display:grid;place-items:center;width:min(380px,74vw);aspect-ratio:4/3;margin:0;border-radius:22px;overflow:hidden;background:var(--tint);scroll-snap-align:start}
+.sp img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.sp:hover img{transform:scale(1.05)}
+.sp .todo-tag{margin:0}
+
+/* ---------- Supervisors' Reports: counters ---------- */
+.stats{display:grid;gap:14px}
+.stat{display:flex;align-items:baseline;gap:18px;padding:clamp(20px,2.4vw,30px) clamp(22px,2.6vw,34px);border-radius:24px;background:color-mix(in srgb,#6E63C9 8%,#fff)}
+.stat:nth-child(2){background:color-mix(in srgb,#2A9D8F 8%,#fff);margin-left:clamp(0px,4vw,56px)}
+.stat:nth-child(3){background:color-mix(in srgb,var(--orange) 9%,#fff);margin-left:clamp(0px,8vw,112px)}
+.stat b{min-width:2.2em;color:var(--navy);font:800 clamp(44px,5vw,68px)/1 Montserrat,sans-serif;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.stat.todo b{color:var(--soft);opacity:.5}
+.stat span{color:var(--navy);font:700 16px Montserrat,sans-serif}
+.js .stat.rv{transform:translateX(60px)}
+.js .stat.rv.in{transform:none}
+
+/* ---------- Supervisors' Reports: grade tabs and report cards ---------- */
+.p-tabs{display:flex;gap:clamp(16px,2.2vw,30px);margin:0 0 24px;border-bottom:1px solid var(--line)}
+.p-tabs[hidden]{display:none}
+.p-tabs button{position:relative;padding:0 0 12px;border:0;background:none;color:var(--soft);font:700 15px Montserrat,sans-serif;cursor:pointer;transition:color .35s var(--ease)}
+.p-tabs button::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2.5px;border-radius:2px;background:var(--navy);transform:scaleX(0);transform-origin:0 50%;transition:transform .55s var(--ease)}
+.p-tabs button:hover,.p-tabs button[aria-pressed="true"]{color:var(--navy)}
+.p-tabs button:hover::after,.p-tabs button[aria-pressed="true"]::after{transform:none}
+.reports{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+.rep{display:flex;flex-direction:column;padding:clamp(24px,2.6vw,34px);border-radius:26px;background:var(--tint);transition:transform .7s var(--ease),box-shadow .7s var(--ease)}
+.rep[hidden]{display:none}
+.rep:hover{transform:translateY(-5px);box-shadow:0 28px 54px -36px rgba(26,39,71,.55)}
+.rep-grade{margin:0 0 6px;color:#6E63C9;font:700 12px Montserrat,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.rep h3{font-size:clamp(22px,2.1vw,28px);font-weight:800}
+.rep-sup{display:flex;align-items:center;gap:14px;margin:20px 0 0;color:var(--navy);font-weight:600;font-size:15px}
+.rep-sup small{display:block;color:var(--soft);font:700 11px Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.rep-monos{display:flex;flex:none}
+.rep-monos em{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#fff;color:#6E63C9;font:800 13px Montserrat,sans-serif;font-style:normal;box-shadow:0 0 0 3px var(--tint);transition:transform .6s var(--spring)}
+.rep-monos em+em{margin-left:-10px}
+.rep:hover .rep-monos em{transform:translateX(calc(var(--k) * 6px))}
+.rep-sum{margin:18px 0 0;color:var(--soft)}
+.rep-hl{margin:14px 0 0;padding:0;list-style:none}
+.rep-hl li{position:relative;padding-left:26px;color:var(--navy);font-size:15px}
+.rep-hl li+li{margin-top:6px}
+.rep-hl li::before{content:"";position:absolute;left:2px;top:.45em;width:12px;height:7px;border-left:2.5px solid #2A9D8F;border-bottom:2.5px solid #2A9D8F;transform:rotate(-45deg)}
+.rep-go{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;margin-top:22px;color:var(--navy);font:700 15px Montserrat,sans-serif;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;padding-bottom:3px;transition:background-size .5s var(--ease)}
+.rep-go:hover{background-size:100% 2px}
+.rep-go i{font-style:normal;transition:transform .5s var(--spring)}
+.rep-go:hover i{transform:translate(3px,-3px)}
+
+/* ---------- Behind the Wheel: hero wheel ---------- */
+.ch-art{position:relative;width:min(100%,460px);aspect-ratio:1;margin:0 auto;animation:popin 1.3s var(--ease) .2s backwards}
+.cw{display:block;width:100%;height:100%;overflow:visible}
+.cw-g{transform-origin:100px 100px;will-change:transform}
+.cw-mid{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.cw-mid em{display:grid;place-items:center;width:clamp(60px,6.4vw,84px);aspect-ratio:1;border-radius:50%;background:#fff;color:var(--orange);font:800 clamp(20px,2.2vw,28px) Montserrat,sans-serif;font-style:normal;box-shadow:0 0 0 5px color-mix(in srgb,var(--orange) 12%,#fff),0 18px 36px -20px rgba(26,39,71,.45);animation:popin 1s var(--spring) backwards;animation-delay:calc(.7s + var(--k) * .12s);transition:transform .7s var(--spring)}
+.cw-mid em+em{margin-left:-16px}
+.ch-art:hover .cw-mid em{transform:translateX(calc((var(--k) - 1) * 12px)) rotate(-6deg)}
+
+/* ---------- Behind the Wheel: the three co-leads ---------- */
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.tr{padding:clamp(24px,2.6vw,32px);border-radius:26px;background:color-mix(in srgb,var(--orange) 7%,#fff);transition:transform .7s var(--ease),box-shadow .7s var(--ease)}
+.tr:hover{transform:translateY(-6px);box-shadow:0 26px 50px -32px color-mix(in srgb,var(--orange) 70%,transparent)}
+.tr-mono{display:grid;place-items:center;width:64px;height:64px;margin-bottom:22px;border-radius:50%;background:#fff;color:var(--orange);font:800 22px Montserrat,sans-serif;box-shadow:0 0 0 4px color-mix(in srgb,var(--orange) 12%,#fff);transition:transform .7s var(--spring)}
+.tr:hover .tr-mono{transform:rotate(-10deg) scale(1.08)}
+.tr h3{font-size:24px;font-weight:800}
+.tr-role{margin:6px 0 0;color:var(--orange);font:700 12px Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.tr p:last-child{margin:14px 0 0;color:var(--soft)}
+.js .tr.rv{transform:translateY(60px) rotate(2deg)}
+.js .tr.rv:nth-child(2){transform:translateY(80px)}
+.js .tr.rv:nth-child(3){transform:translateY(60px) rotate(-2deg)}
+.js .tr.rv.in{transform:none}
+.js .tr.rv.in:hover{transform:translateY(-6px)}
+
+/* ---------- Behind the Wheel: the reflection, a wheel that turns as you read ---------- */
+.refl{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,80px)}
+.refl-side{position:sticky;top:calc(50vh - 190px);align-self:start;display:grid;justify-items:center;gap:20px}
+.refl-wheel{position:relative;width:min(100%,320px);aspect-ratio:1}
+.refl-num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:6px;color:var(--soft);font:700 16px Montserrat,sans-serif}
+.refl-num b{display:inline-block;color:var(--navy);font:800 52px/1 Montserrat,sans-serif;letter-spacing:-.04em}
+.refl-title{margin:0;color:var(--navy);font:italic 400 clamp(24px,2.4vw,32px)/1.2 "Instrument Serif",Georgia,serif;text-align:center}
+.refl-chs{display:grid;gap:clamp(40px,10vh,110px);padding:clamp(20px,8vh,90px) 0}
+.rc{padding:clamp(24px,2.6vw,34px);border-radius:26px;background:var(--tint);transition:transform .8s var(--ease)}
+.rc.on{transform:translateX(-10px)}
+.rc-n{display:block;color:var(--orange);font:800 13px Montserrat,sans-serif;letter-spacing:.12em}
+.rc .todo-tag{margin-top:8px}
+.rc h3{margin-top:10px;font-size:clamp(24px,2.4vw,32px);font-weight:800}
+.rc p{margin:14px 0 0;color:var(--soft);font-size:17px}
+
+/* ---------- next pages ---------- */
+.p-next{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding-bottom:clamp(40px,6vw,80px)}
+.pn{position:relative;display:flex;flex-direction:column;gap:8px;min-height:170px;padding:26px 28px;border-radius:24px;background:var(--navy);color:#fff;text-decoration:none;overflow:hidden;isolation:isolate;transition:transform .7s var(--ease),box-shadow .7s var(--ease)}
+.pn::before{content:"";position:absolute;z-index:-1;right:-60px;bottom:-60px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.07);transition:transform 1s var(--ease)}
+.pn:hover{transform:translateY(-6px);box-shadow:0 30px 60px -34px rgba(26,39,71,.8)}
+.pn:hover::before{transform:scale(1.8)}
+.pn small{color:rgba(255,255,255,.65);font:700 12px Montserrat,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.pn b{margin-top:auto;padding-right:40px;font:800 clamp(20px,1.9vw,26px)/1.15 Montserrat,sans-serif;letter-spacing:-.02em}
+.pn i{position:absolute;right:24px;bottom:24px;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#fff;color:var(--navy);font-style:normal;font-weight:700;transition:transform .6s var(--spring)}
+.pn:hover i{transform:rotate(-45deg)}
+
+/* ---------- smaller screens ---------- */
+@media(max-width:900px){
+  .p-hero{grid-template-columns:minmax(0,1fr)}
+  .vh-art{margin:0 auto}
+  .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .stat{flex-direction:column;gap:6px}
+  .stat:nth-child(n){margin-left:0}
+  .refl{grid-template-columns:minmax(0,1fr)}
+  .refl-side{display:none}
+  .refl-chs{padding:0;gap:18px}
+  .rc{opacity:1!important}
+  .rc.on{transform:none}
+  .p-next{grid-template-columns:minmax(0,1fr)}
+  .pn{min-height:0}
+}
+@media(max-width:760px){
+  .words,.reports,.trio{grid-template-columns:minmax(0,1fr)}
+  .st-card.has-pic{grid-template-columns:minmax(0,1fr)}
+  .js .stop.rv{transform:translateY(34px)}
+}
+@media(max-width:600px){
+  .stats{grid-template-columns:minmax(0,1fr)}
+  .stat{flex-direction:row;gap:16px}
+  .p-facts dd{font-size:16px}
+  .ch-art{width:min(100%,320px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .vh-p,.ch-art,.cw-mid em{animation:none}
+}
