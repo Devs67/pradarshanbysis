@@ -90,6 +90,27 @@
     b.firstElementChild.textContent = open ? "Show less" : b.dataset.label;
   });
 
+  /* ---------- motion every page shares ---------- */
+  if (!reduce && "IntersectionObserver" in window) {
+    /* looping animations (the wheel's sweep, the drifting quotes, pulses) rest while their section is off screen */
+    const loopIO = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle("offscreen", !e.isIntersecting)), { rootMargin: "120px 0px" });
+    addEventListener("DOMContentLoaded", () => document.querySelectorAll("main > *, .foot").forEach((s) => loopIO.observe(s)));
+    /* items that are revealed together come in one after another, in reading order.
+       This runs before the next frame is drawn, so the delay applies to the entrance; it is dropped afterwards so hovers answer at once */
+    new MutationObserver((recs) => {
+      const batch = [];
+      recs.forEach((r) => {
+        const el = r.target;
+        if (!el.classList.contains("rv") || !el.classList.contains("in") || el.dataset.st || el.style.transitionDelay) return;
+        el.dataset.st = 1; batch.push(el);
+      });
+      if (batch.length < 2) return;
+      batch.sort((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
+      batch.forEach((el, i) => { el.style.transitionDelay = Math.min(i, 6) * 80 + "ms"; });
+      setTimeout(() => batch.forEach((el) => { el.style.transitionDelay = ""; }), 1800);
+    }).observe(document.documentElement, { subtree: true, attributes: true, attributeFilter: ["class"] });
+  }
+
   /* ---------- section headings rise word by word as they come into view ---------- */
   if (!reduce && "IntersectionObserver" in window) {
     const hs = [...document.querySelectorAll("main h2")];

@@ -98,11 +98,9 @@
     <g class="c-b" aria-hidden="true"><text class="c-num" id="cNum" x="${C}" y="${C - 22}"></text><g id="cName"></g></g>
   </g>`;
 
-  /* side lists */
-  const item = (g, i) => `<li><a href="#sdg-${i + 1}" data-n="${i + 1}" style="--c:${g.color}"><b>${i + 1}</b>${esc(g.name)}</a></li>`;
-  $("#goalsL").innerHTML = G.slice(0, 9).map((g, i) => item(g, i)).join("");
-  $("#goalsR").innerHTML = G.slice(9).map((g, i) => item(g, i + 9)).join("") +
-    `<li><a class="rep" href="reports.html" style="--c:#1A2747"><b aria-hidden="true">▤</b>MYP4 Supervisors' Reports</a></li>`;
+  /* the goal strip under the wheel; the caption above it names the goal in focus */
+  $("#goals").innerHTML = G.map((g, i) => `<li><a href="#sdg-${i + 1}" data-n="${i + 1}" style="--c:${g.color}" aria-label="SDG ${i + 1}: ${esc(g.name)}">${i + 1}</a></li>`).join("");
+  const gsCap = $("#gsCap"), gsNum = $("#gsNum"), gsName = $("#gsName"), gsHint = gsName.textContent;
 
   /* linked highlighting: list ⇄ wheel ⇄ centre */
   const wheelBox = $("#wheelBox"), segs = [...svg.querySelectorAll(".seg")], links = [...document.querySelectorAll(".goals a[data-n]")];
@@ -113,7 +111,10 @@
     wheelBox.classList.toggle("active", !!n);
     segs.forEach((s) => s.classList.toggle("on", +s.dataset.n === n));
     links.forEach((a) => a.classList.toggle("on", +a.dataset.n === n));
+    gsCap.classList.toggle("on", !!n);
+    gsNum.textContent = n || ""; gsName.textContent = n ? G[n - 1].name : gsHint;
     if (!n) return;
+    gsNum.style.setProperty("--c", G[n - 1].color);
     const g = G[n - 1], num = $("#cNum");
     num.textContent = n; num.setAttribute("fill", g.color);
     const lines = wrap(g.name, 17);
@@ -202,7 +203,7 @@
   /* the voices markup, shared by the home page (rendered from data.js) and the year pages (generated once into the HTML) */
   const voicesHTML = (V, pre) => {
     const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-    const tones = ["var(--red)", "#2A9D8F", "var(--orange)", "#6E63C9"];
+    const tones = ["var(--red)", "var(--green)", "var(--orange)", "var(--navy)"];
     const initials = (n) => n.replace(/^(Ms|Mr|Mrs|Dr)\.?\s+/, "").split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase();
     const more = (rest, id, label) => rest.length
       ? `<div class="v-more-wrap" id="${id}" inert><div>${rest.map((p) => `<p>${esc(p)}</p>`).join("")}</div></div>
@@ -240,7 +241,11 @@
       <h3 class="v-sub rv">What students thought</h3>
       <div class="v-students rv"><div class="v-strip" style="--copies:${copies}">${strip}</div></div>` : ""}`;
   };
-  $("#voices").innerHTML = voicesHTML(window.VOICES, "v");
+  /* only finished entries show on the home page; with none yet, the whole Voices section stays hidden */
+  const real = (a) => (a || []).filter((x) => !x.todo), VO = window.VOICES || {};
+  const VR = { people: real(VO.people), mentors: real(VO.mentors), students: real(VO.students) };
+  if (VR.people.length + VR.mentors.length + VR.students.length) $("#voices").innerHTML = voicesHTML(VR, "v");
+  else $("#voices").closest("section").hidden = true;
 
   const A = window.AMBASSADOR;
   if (A && A.quote) {
@@ -249,16 +254,16 @@
     $("#quoteBy").innerHTML = (A.photo ? `<img class="w-photo" src="${esc(A.photo)}" alt="">` : "") + `<span>${esc(A.name)} · ${esc(A.role)}</span>`;
   } else $("#momentsBand").classList.add("solo");
 
-  const art = (sdgs, k) => `<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <rect width="320" height="200" fill="#F5F7FB"/>${sdgs.map((n, i) => {
-      const c = (G[n - 1] || G[0]).color;
-      return `<circle cx="${118 + i * 42}" cy="${96 + (i % 2) * 14}" r="${50 - i * 5}" fill="${c}" fill-opacity=".85"/>`;
-    }).join("")}<g fill="#fff" opacity=".9">${Array.from({ length: 9 }, (_, i) =>
-      `<circle cx="${26 + ((i * 97 + k * 31) % 270)}" cy="${20 + ((i * 53 + k * 17) % 160)}" r="${2 + (i % 3)}"/>`).join("")}</g></svg>`;
+  /* a moment without a photo shows its goals as tiles instead of a stand-in picture */
+  const art = (sdgs) => {
+    const c = (n) => (G[n - 1] || G[0]).color;
+    return `<span class="m-chips">${sdgs.map((n) => `<i style="--c:${c(n)}" title="SDG ${n}: ${esc((G[n - 1] || {}).name || "")}">${n}</i>`).join("")}</span>`;
+  };
   $("#moments").innerHTML = window.MOMENTS.map((m, i) => {
     const href = m.href === "SHOWDOWN" ? SITE.showdownUrl : m.href;
-    const pic = m.photo ? `<img src="${esc(m.photo)}" alt="" loading="lazy">` : art(m.sdgs, i);
-    const inner = `<div class="m-pic">${pic}</div><b>${esc(m.title)}</b>`;
+    const c0 = (G[(m.sdgs || [1])[0] - 1] || G[0]).color;
+    const pic = m.photo ? `<div class="m-pic"><img src="${esc(m.photo)}" alt="" loading="lazy"></div>` : `<div class="m-pic m-goals" style="--c:${c0}">${art(m.sdgs || [])}</div>`;
+    const inner = `${pic}<b>${esc(m.title)}</b>`;
     const ext = m.href === "SHOWDOWN" ? ' target="_blank" rel="noopener"' : "";
     return href ? `<a class="moment rv" href="${esc(href)}"${ext} style="transition-delay:${i * 90}ms">${inner}</a>`
       : `<div class="moment rv" style="transition-delay:${i * 90}ms">${inner}</div>`;
@@ -309,10 +314,9 @@
     segs.forEach((el, i) => anim(el, { opacity: 0, transform: "rotate(-28deg) scale(.8)" }, { duration: 1000, delay: 420 + i * 42 }));
     anim($("#rim"), { opacity: 0, transform: "rotate(-90deg) scale(.92)" }, { duration: 1700, delay: 250 });
     $("#rim").style.transformBox = "view-box"; $("#rim").style.transformOrigin = "320px 320px";
-    links.concat([...document.querySelectorAll(".goals .rep")]).forEach((a, k) => {
-      const left = a.closest(".left");
-      anim(a, { opacity: 0, transform: `translateX(${left ? -36 : 36}px)` }, { duration: 900, delay: 500 + (k % 9) * 55 });
-    });
+    links.forEach((a, k) => anim(a, { opacity: 0, transform: "translateY(16px) scale(.7)" }, { duration: 800, delay: 700 + k * 35, easing: SPRING }));
+    anim($(".gs-cap"), { opacity: 0, transform: "translateY(8px)" }, { duration: 800, delay: 650 });
+    anim($(".gs-rep"), { opacity: 0 }, { duration: 800, delay: 1300 });
   });
 
   /* ---------------- scroll reveal ---------------- */
@@ -362,6 +366,8 @@
      The section pins and scrolling up or down slides the track sideways.
      With reduced motion it is a plain swipeable row. */
   const yrs = $("#yrs"), track = $("#yrsTrack"), yCards = [...track.children], yBar = $("#yrsBar"), yNow = $("#yrsNow");
+  /* K: page scroll per pixel of sideways travel. 0.5 means the four years pass in half the scrolling */
+  const K = 0.5;
   let span = 0, yCentres = [], yIdx = -1;
   const yrsSize = () => {
     const on = !reduce;
@@ -369,7 +375,7 @@
     track.style.transform = "";
     const last = yCards[yCards.length - 1], padR = parseFloat(getComputedStyle(track).paddingRight);
     span = on ? Math.max(0, last.offsetLeft + last.offsetWidth + padR - track.clientWidth) : 0;
-    yrs.style.height = on ? innerHeight + span + "px" : "";
+    yrs.style.height = on ? innerHeight + span * K + "px" : "";
     yCentres = yCards.map((c) => c.offsetLeft + c.offsetWidth / 2);
   };
   yrsSize();
@@ -379,15 +385,15 @@
     if (!span) return;
     const i = yCards.indexOf(e.target.closest(".yr"));
     const t = Math.min(span, Math.max(0, yCentres[i] - innerWidth / 2));
-    const y = yrs.getBoundingClientRect().top + scrollY + t;
+    const y = yrs.getBoundingClientRect().top + scrollY + t * K;
     lenis ? lenis.scrollTo(y, { immediate: true }) : scrollTo(0, y);
   });
   const yrsTick = () => {
     let x;
     if (span) {
       const top = yrs.getBoundingClientRect().top;
-      if (top > innerHeight || top < -span - innerHeight) return;
-      x = Math.min(span, Math.max(0, -top));
+      if (top > innerHeight || top < -span * K - innerHeight) return;
+      x = Math.min(span, Math.max(0, -top / K));
       track.style.transform = `translate3d(${(-x).toFixed(1)}px,0,0)`;
       yBar.style.setProperty("--p", (x / span).toFixed(4));
     } else {

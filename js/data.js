@@ -108,7 +108,8 @@ window.AMBASSADOR = { quote: "", name: "Ms. Aprajita", role: "Principal and SDG 
 /* Featured moments. Add a photo path (e.g. "images/2026-27/walk.jpg") to show a photo. */
 /* Voices of this year's Pradarshan: teachers and mentors with a photo and a write-up, and student quotes.
    people: photo (path), width/height of the photo (w, h), a one-line quote, and text: the first paragraph shows, the rest opens on "Read the full reflection".
-   mentors: same without a photo (shown with their initials). Remove todo: true once an entry holds real content. */
+   mentors: same without a photo (shown with their initials). Entries marked todo: true stay hidden on the home page;
+   remove todo: true once an entry holds real content. With no finished entries the Voices section does not show. */
 window.VOICES = {
   people: [
     { todo: true, name: "Name to be added", role: "Role · Subject", photo: "", quote: "A line from their reflection on this year's Pradarshan.",

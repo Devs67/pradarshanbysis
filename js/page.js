@@ -65,7 +65,7 @@
   if (KIND === "team") {
     facts(null);
     /* support: a bento grid. The ambassador gets the big photo tile; the others show initials */
-    $("#support").innerHTML = window.SUPPORT.map((s, i) => `<a class="card rv t-${s.tone}${s.photo ? " c-big" : ""}${s.big ? " c-lg" : ""}" href="${esc(s.href)}" style="transition-delay:${i * 80}ms">
+    $("#support").innerHTML = window.SUPPORT.map((s, i) => `<a class="card rv t-${s.tone}${s.photo ? " c-big" : ""}${s.big ? " c-lg" : ""}" href="${esc(s.href)}">
       ${s.photo ? `<span class="c-pic"><img src="${esc(s.photo)}" alt="" width="800" height="852" loading="lazy"></span>`
         : `<span class="c-mono" aria-hidden="true">${(s.mono || []).map((t, k) => `<em${t.length > 2 ? " class=\"long\"" : ""} style="--k:${k}">${esc(t)}</em>`).join("")}</span>`}<small>${esc(s.role)}</small><b>${esc(s.name)}</b><span class="c-note">${esc(s.note)}</span><i aria-hidden="true">→</i></a>`).join("");
     /* the hero: everyone in the support system as a loose cluster of circles, each drifting on its own beat */
@@ -117,7 +117,7 @@
     const ph = V.photos && V.photos.length ? V.photos : null;
     $("#strip").innerHTML = ph
       ? ph.map((p, i) => `<figure class="sp rv" style="transition-delay:${(i % 4) * 80}ms"><img src="${esc(p.src)}" alt="${esc(p.caption || "")}" loading="lazy">${p.caption ? `<figcaption>${esc(p.caption)}</figcaption>` : ""}</figure>`).join("")
-      : Array.from({ length: 4 }, (_, i) => `<figure class="sp rv todo" style="transition-delay:${i * 80}ms"><span class="todo-tag">Photo to be added</span></figure>`).join("");
+      : Array.from({ length: 4 }, (_, i) => `<figure class="sp rv todo"><span class="todo-tag">Photo to be added</span></figure>`).join("");
   }
 
   /* ---------------- Supervisors' Reports ---------------- */
