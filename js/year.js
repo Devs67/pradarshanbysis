@@ -278,7 +278,7 @@
       if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
     }), { rootMargin: "0px 0px -8% 0px" });
     $$(".rv").forEach((el) => io.observe(el));
-  } else $(".rv").forEach((el) => el.classList.add("in"));
+  } else $$(".rv").forEach((el) => el.classList.add("in"));
   });
 
   const menu = $("#menu"), pill = $("#pill");
