@@ -462,4 +462,25 @@
   /* deep link: index.html#sdg-13 opens that goal */
   const m = location.hash.match(/^#sdg-(\d{1,2})$/);
   if (m && +m[1] >= 1 && +m[1] <= 17) window.PR_READY.then(() => setTimeout(() => openGoal(+m[1]), reduce ? 0 : 900));
+
+  /* ---------------- trailer: pops up once per visit after the intro, muted until asked ---------------- */
+  const tr = $("#trailer"), trV = $("#trVideo"), trSound = $("#trSound"), trOpen = $("#trOpen");
+  const openTrailer = (withSound) => {
+    if (tr.open) return;
+    trV.muted = !withSound; trSound.hidden = withSound; trOpen.hidden = true;
+    tr.showModal(); lenis && lenis.stop();
+    if (withSound || !reduce) trV.play().catch(() => {});
+  };
+  const closeTrailer = () => { if (tr.open) tr.close(); };
+  tr.addEventListener("close", () => { trV.pause(); lenis && lenis.start(); trOpen.hidden = false; });
+  tr.addEventListener("click", (e) => { if (e.target === tr) closeTrailer(); });
+  $("#trClose").addEventListener("click", closeTrailer);
+  trSound.addEventListener("click", () => { trV.muted = false; trV.currentTime = 0; trV.play().catch(() => {}); trSound.hidden = true; });
+  trV.addEventListener("volumechange", () => { if (!trV.muted) trSound.hidden = true; });
+  trV.addEventListener("ended", () => { closeTrailer(); trV.currentTime = 0; });
+  trOpen.addEventListener("click", () => openTrailer(true));
+  let seen = false;
+  try { seen = !!sessionStorage.getItem("pr-trailer"); sessionStorage.setItem("pr-trailer", "1"); } catch (e) {}
+  if (seen || m) trOpen.hidden = false;
+  else window.PR_READY.then(() => setTimeout(() => openTrailer(false), reduce ? 0 : 1200));
 }
